@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Print only the bill preview section */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .printable-bill, .printable-bill * {
+    visibility: visible !important;
+  }
+  .printable-bill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    box-shadow: none !important;
+  }
+}
